@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Project Guide — Prof. Preeti Jain | CS508</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared-footer.css" />
+</head>
+<body>
+  <!-- Shared Top Navigation -->
+  <header class="cs-topbar">
+    <div class="cs-topbar-inner">
+      <div class="cs-brand-group">
+        <a href="./index.html" class="cs-pill cs-pill-back" data-back-home>← Back to Spotify Clone</a>
+      </div>
+      <nav class="cs-nav-links" aria-label="CS508 pages">
+        <a href="./project-report.html" class="cs-pill cs-pill-nav" data-page-link="project-report.html">Written File</a>
+        <a href="./portfolio.html" class="cs-pill cs-pill-nav" data-page-link="portfolio.html">Portfolio</a>
+        <a href="./college.html" class="cs-pill cs-pill-nav" data-page-link="college.html">College</a>
+        <a href="./guide.html" class="cs-pill cs-pill-nav" data-page-link="guide.html">Guide</a>
+        <button type="button" class="cs-pill cs-pill-primary" data-print-page>Save / Print Page</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cs-container">
+    <!-- Guide Profile Hero -->
+    <section class="cs-hero">
+      <div class="cs-hero-split">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <span class="cs-kicker">CS508 Minor Project Guide</span>
+          <h1>Prof. Preeti Jain</h1>
+          <p class="cs-hero-sub">
+            <strong>Assistant Professor</strong>, Department of Computer Science &amp; Engineering,
+            <strong>SRCEM Banmore (RGPV)</strong>. Faculty supervisor and mentor guiding the architecture,
+            implementation, testing, and consolidated documentation of <strong>Spotify Clone — Web Music Player</strong>
+            for <strong>CS508 (Minor Project — Practical)</strong>, Session <strong>2026–2027</strong>.
+          </p>
+          <div class="cs-hero-actions">
+            <a href="./project-report.html" class="cs-pill cs-pill-primary">Review Written File</a>
+            <a href="./college.html" class="cs-pill">College &amp; CSE Department</a>
+          </div>
+        </div>
+        <div class="cs-avatar-badge" aria-hidden="true">PJ</div>
+      </div>
+    </section>
+
+    <!-- Mentorship Acknowledgement -->
+    <section class="cs-panel">
+      <div class="cs-section-tag">Acknowledgement &amp; Mentorship</div>
+      <h2>Mentorship Scope for CS508</h2>
+      <p>
+        Under the guidance of <strong>Prof. Preeti Jain (Asst. Professor)</strong>, this project evolved from a basic
+        interface prototype into a cohesive, offline-capable, multi-view Single-Page Application paired with a full
+        4-page academic web suite and print-ready CS508 documentation package.
+      </p>
+      <div class="cs-grid-3">
+        <div class="cs-card">
+          <span class="cs-card-label">Architecture Review</span>
+          <span class="cs-card-value">Modular File Design</span>
+          <p>Clean separation across <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, and optional <code>server.js</code>.</p>
+        </div>
+        <div class="cs-card">
+          <span class="cs-card-label">Quality Assurance</span>
+          <span class="cs-card-value">Offline Demo Readiness</span>
+          <p>Verified Web Audio API fallback playback and <code>localStorage</code> persistence without runtime errors.</p>
+        </div>
+        <div class="cs-card">
+          <span class="cs-card-label">Documentation Audit</span>
+          <span class="cs-card-value">40–60 Page Standard</span>
+          <p>Ordered 9-section report structure with 5 unique screenshots and concise module explanations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review Milestones -->
+    <section id="milestones" class="cs-panel">
+      <div class="cs-section-tag">Evaluation Timeline</div>
+      <h2>CS508 Review Milestones (Session 2026–2027)</h2>
+      <div class="cs-timeline">
+        <div class="cs-milestone">
+          <div class="cs-milestone-phase">Phase 1</div>
+          <div>
+            <h3>Topic Approval &amp; Front-Matter Lock</h3>
+            <p>Finalized project title, CS508 scope, cover page format, declaration, acknowledgement, and abstract.</p>
+          </div>
+        </div>
+        <div class="cs-milestone">
+          <div class="cs-milestone-phase">Phase 2</div>
+          <div>
+            <h3>Core Working Demo</h3>
+            <p>Completed dark 3-pane Spotify Clone layout, search bar, library playlist creation, and Web Audio fallback playback.</p>
+          </div>
+        </div>
+        <div class="cs-milestone">
+          <div class="cs-milestone-phase">Phase 3</div>
+          <div>
+            <h3>Documentation Assets &amp; Screenshots</h3>
+            <p>Curated 5 unique screenshots (skipping duplicates), lists of tables, and functional test cases.</p>
+          </div>
+        </div>
+        <div class="cs-milestone">
+          <div class="cs-milestone-phase">Phase 4</div>
+          <div>
+            <h3>Multi-View SPA &amp; Linked Academic Pages</h3>
+            <p>Delivered 9 switchable SPA views, 4-column academic footer, and linked report, portfolio, college, and guide pages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viva Readiness Summary -->
+    <section class="cs-panel">
+      <div class="cs-section-tag">Oral Defense Preparation</div>
+      <h2>Viva Readiness Summary</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>Viva Topic</th>
+              <th>Prepared Demonstration / Answer</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SPA Routing</strong></td>
+              <td>Explain how <code>data-route</code> attributes switch 9 views cleanly inside <code>#routeView</code> without page reload.</td>
+              <td>Ready</td>
+            </tr>
+            <tr>
+              <td><strong>Offline Playback</strong></td>
+              <td>Demonstrate Web Audio API triangle-wave synthesizer fallback synced to seek bar and volume slider.</td>
+              <td>Ready</td>
+            </tr>
+            <tr>
+              <td><strong>Data Persistence</strong></td>
+              <td>Create a custom playlist, refresh the browser, and confirm persistence from <code>localStorage</code>.</td>
+              <td>Ready</td>
+            </tr>
+            <tr>
+              <td><strong>API Proxy Security</strong></td>
+              <td>Explain why <code>server.js</code> keeps credentials in environment variables instead of frontend JavaScript.</td>
+              <td>Ready</td>
+            </tr>
+            <tr>
+              <td><strong>Report Completeness</strong></td>
+              <td>Walk through all 9 ordered sections in <code>project-report.html</code> and demonstrate Save / Print as PDF.</td>
+              <td>Ready</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cs-page-footer">
+    <div class="cs-page-footer-inner">
+      <p class="cs-credit">
+        Submitted to Prof. Preeti Jain (Asst. Professor) • By Pradeep Kumar (0904CS241083) • SRCEM Banmore (RGPV)
+      </p>
+      <div class="cs-nav-links">
+        <a href="./index.html" class="cs-pill cs-pill-nav" data-back-home>Player</a>
+        <a href="./project-report.html" class="cs-pill cs-pill-nav">Written File</a>
+        <a href="./portfolio.html" class="cs-pill cs-pill-nav">Portfolio</a>
+        <a href="./college.html" class="cs-pill cs-pill-nav">College</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./shared-nav.js"></script>
+</body>
+</html>

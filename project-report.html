@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Written Project File — CS508 Spotify Clone | Pradeep Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared-footer.css" />
+</head>
+<body>
+  <!-- Shared Top Navigation -->
+  <header class="cs-topbar">
+    <div class="cs-topbar-inner">
+      <div class="cs-brand-group">
+        <a href="./index.html" class="cs-pill cs-pill-back" data-back-home>← Back to Spotify Clone</a>
+      </div>
+      <nav class="cs-nav-links" aria-label="CS508 pages">
+        <a href="./project-report.html" class="cs-pill cs-pill-nav" data-page-link="project-report.html">Written File</a>
+        <a href="./portfolio.html" class="cs-pill cs-pill-nav" data-page-link="portfolio.html">Portfolio</a>
+        <a href="./college.html" class="cs-pill cs-pill-nav" data-page-link="college.html">College</a>
+        <a href="./guide.html" class="cs-pill cs-pill-nav" data-page-link="guide.html">Guide</a>
+        <button type="button" class="cs-pill cs-pill-primary" data-print-page>Download Report PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cs-container">
+    <!-- Section Jump Bar -->
+    <nav class="cs-jump-bar" aria-label="Jump to report section">
+      <a href="#sec-1" class="cs-jump-link is-active">1. Cover</a>
+      <a href="#sec-2" class="cs-jump-link">2. Declaration</a>
+      <a href="#sec-3" class="cs-jump-link">3. Acknowledgement</a>
+      <a href="#sec-4" class="cs-jump-link">4. Abstract</a>
+      <a href="#sec-5" class="cs-jump-link">5. Contents</a>
+      <a href="#sec-6" class="cs-jump-link">6. Screenshots</a>
+      <a href="#sec-7" class="cs-jump-link">7. Tables</a>
+      <a href="#sec-8" class="cs-jump-link">8. Modules &amp; Code</a>
+      <a href="#sec-9" class="cs-jump-link">9. Thanking Note</a>
+    </nav>
+
+    <!-- 1. COVER PAGE -->
+    <section id="sec-1" class="cs-panel cs-report-cover">
+      <span class="cs-kicker">Section 1 • Cover Page</span>
+      <h1 style="margin-top:14px;">Spotify Clone — Web Music Player</h1>
+      <p class="cs-hero-sub" style="margin:8px auto 0;">
+        Consolidated Minor Project Report for <strong>CS508 (Minor Project — Practical)</strong><br />
+        Responsive Multi-View SPA using HTML5, CSS3, Vanilla JavaScript, localStorage &amp; Web Audio API
+      </p>
+      <p style="margin-top:16px;font-size:16px;font-weight:700;color:#ffffff;">
+        SRCEM Banmore (RGPV) — Department of Computer Science &amp; Engineering
+      </p>
+      <p style="color:#b3b9c4;font-size:13.5px;margin-top:2px;">
+        Academic Session: 2026–2027 • Target Report Length: 40–60 Pages (Planned: 48–52 Pages)
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="cs-meta-item">
+          <span>Submitted By</span>
+          <strong>Pradeep Kumar (0904CS241083)</strong>
+        </div>
+        <div class="cs-meta-item">
+          <span>Submitted To (Project Guide)</span>
+          <strong>Prof. Preeti Jain (Asst. Professor)</strong>
+        </div>
+        <div class="cs-meta-item">
+          <span>Program &amp; Semester</span>
+          <strong>B.Tech Computer Science &amp; Engineering (5th Sem)</strong>
+        </div>
+        <div class="cs-meta-item">
+          <span>Subject &amp; Session</span>
+          <strong>CS508 (Minor Project — Practical) • 2026–2027</strong>
+        </div>
+        <div class="cs-meta-item">
+          <span>Institution</span>
+          <strong>SRCEM Banmore (RGPV)</strong>
+        </div>
+        <div class="cs-meta-item">
+          <span>Educator Profile</span>
+          <strong>PS Study Ambah</strong>
+        </div>
+      </div>
+
+      <div class="cs-hero-actions" style="justify-content:center;margin-top:22px;">
+        <a href="./project-report.html" target="_blank" rel="noopener" class="cs-pill cs-pill-primary" data-open-report>
+          Open Written File ↗
+        </a>
+        <button type="button" class="cs-pill" data-print-page>
+          Download Report PDF
+        </button>
+        <button type="button" class="cs-pill" data-download-md>
+          Download Report (.md)
+        </button>
+        <a
+          href="./CS508_Spotify_Clone_0904CS241083.zip"
+          download="CS508_Spotify_Clone_0904CS241083.zip"
+          class="cs-pill"
+          data-download-zip
+        >
+          Download Source (.zip)
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. PROJECT DECLARATION -->
+    <section id="sec-2" class="cs-panel cs-section-break">
+      <div class="cs-section-tag">Section 2 • Project Declaration</div>
+      <h2>Student Declaration of Originality</h2>
+      <p>
+        I, <strong>Pradeep Kumar</strong> (Enrollment No. <strong>0904CS241083</strong>), a student of
+        <strong>B.Tech Computer Science &amp; Engineering (5th Semester)</strong> at
+        <strong>SRCEM Banmore (RGPV)</strong>, hereby declare that the minor project report titled
+        <strong>“Spotify Clone — Web Music Player”</strong> submitted for the partial fulfillment of
+        <strong>CS508 (Minor Project — Practical)</strong> during the Academic Session <strong>2026–2027</strong>
+        is a bonafide record of original work carried out by me under the guidance and supervision of
+        <strong>Prof. Preeti Jain (Asst. Professor)</strong>.
+      </p>
+      <p>
+        I further declare that this project work and its accompanying source code modules have not been submitted
+        earlier to any other university or institution for the award of any degree, diploma, or academic credit.
+        All external references, web standards, and educational design inspirations used in this project are properly
+        acknowledged.
+      </p>
+
+      <div class="cs-signature-row">
+        <div class="cs-signature-box">
+          <p><strong>Date:</strong> December 21, 2026</p>
+          <p><strong>Place:</strong> SRCEM Banmore (RGPV)</p>
+          <div class="cs-signature-line">Pradeep Kumar (0904CS241083)</div>
+        </div>
+        <div class="cs-signature-box">
+          <p><strong>Guide Verification</strong></p>
+          <p>Department of Computer Science &amp; Engineering</p>
+          <div class="cs-signature-line">Prof. Preeti Jain (Asst. Professor)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACKNOWLEDGEMENT -->
+    <section id="sec-3" class="cs-panel">
+      <div class="cs-section-tag">Section 3 • Acknowledgement</div>
+      <h2>Acknowledgement</h2>
+      <p>
+        I express my sincere gratitude to my project guide, <strong>Prof. Preeti Jain (Asst. Professor)</strong>,
+        Department of Computer Science &amp; Engineering, <strong>SRCEM Banmore (RGPV)</strong>, for her continuous
+        guidance, constructive feedback, and timely reviews throughout the design, coding, and documentation of
+        <strong>Spotify Clone — Web Music Player</strong> for <strong>CS508 (Minor Project — Practical)</strong>.
+      </p>
+      <p>
+        I am equally thankful to the faculty members and laboratory staff of the Department of Computer Science &amp;
+        Engineering at SRCEM Banmore for providing the computing infrastructure, encouragement, and academic
+        environment required to complete this work during the <strong>2026–2027</strong> session.
+      </p>
+      <p>
+        Finally, I acknowledge the support of my peers, family, and students at <strong>PS Study Ambah</strong> whose
+        curiosity and feedback motivated me to write clean, readable, and well-documented frontend code suitable for
+        both practical demonstration and academic evaluation.
+      </p>
+    </section>
+
+    <!-- 4. ABSTRACT -->
+    <section id="sec-4" class="cs-panel">
+      <div class="cs-section-tag">Section 4 • Abstract</div>
+      <h2>Abstract</h2>
+      <p>
+        The <strong>Spotify Clone — Web Music Player</strong> is a responsive, multi-view Single-Page Application (SPA)
+        developed for <strong>CS508 (Minor Project — Practical)</strong> using semantic HTML5, modern CSS3, and modular
+        vanilla JavaScript. The application addresses the challenge of building a realistic desktop-grade streaming
+        interface that remains completely functional offline during classroom demonstrations, laboratory evaluations,
+        and viva presentations without depending on paid third-party streaming subscriptions or unreliable campus
+        network connectivity.
+      </p>
+      <p>
+        Its architecture features a true dark three-pane layout — a collapsible Library sidebar with browser
+        <code>localStorage</code> playlist persistence, a scrollable center stage routing seamlessly across nine
+        <code>data-route</code> views (Home, Search, Library, Detail, Premium, Support, Download, Log in, and Sign up),
+        and a dynamic Right “Now Playing” inspector — anchored above a persistent bottom playback control bar.
+        An optional Node.js Client Credentials proxy (<code>server.js</code>) supports live Spotify Web API search,
+        while a built-in Web Audio API triangle-wave synthesizer ensures uninterrupted seekable playback offline.
+      </p>
+      <p>
+        The application is complemented by a cohesive suite of linked academic web pages
+        (<code>project-report.html</code>, <code>portfolio.html</code>, <code>college.html</code>, and
+        <code>guide.html</code>) styled via <code>shared-footer.css</code> and wired with <code>shared-nav.js</code>
+        for print-ready PDF archival and seamless viva navigation.
+      </p>
+    </section>
+
+    <!-- 5. TABLE OF CONTENTS -->
+    <section id="sec-5" class="cs-panel cs-section-break">
+      <div class="cs-section-tag">Section 5 • Table of Contents</div>
+      <h2>Table of Contents</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>Section No.</th>
+              <th>Section Title</th>
+              <th>Jump Link</th>
+              <th>Target Page Allocation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Cover Page / Title Page</td><td><a href="#sec-1">Jump to Section 1</a></td><td>Page 1</td></tr>
+            <tr><td><strong>2</strong></td><td>Project Declaration</td><td><a href="#sec-2">Jump to Section 2</a></td><td>Page 2</td></tr>
+            <tr><td><strong>3</strong></td><td>Acknowledgement</td><td><a href="#sec-3">Jump to Section 3</a></td><td>Page 3</td></tr>
+            <tr><td><strong>4</strong></td><td>Abstract</td><td><a href="#sec-4">Jump to Section 4</a></td><td>Page 4</td></tr>
+            <tr><td><strong>5</strong></td><td>Table of Contents</td><td><a href="#sec-5">Jump to Section 5</a></td><td>Page 5</td></tr>
+            <tr><td><strong>6</strong></td><td>List of Screenshots (5 Unique Views)</td><td><a href="#sec-6">Jump to Section 6</a></td><td>Pages 6–8</td></tr>
+            <tr><td><strong>7</strong></td><td>List of Tables</td><td><a href="#sec-7">Jump to Section 7</a></td><td>Pages 9–10</td></tr>
+            <tr><td><strong>8</strong></td><td>Main Modules Codes (Appendix &amp; Packaging)</td><td><a href="#sec-8">Jump to Section 8</a></td><td>Pages 11–50</td></tr>
+            <tr><td><strong>9</strong></td><td>Thanking Note</td><td><a href="#sec-9">Jump to Section 9</a></td><td>Page 51</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. LIST OF SCREENSHOTS -->
+    <section id="sec-6" class="cs-panel">
+      <div class="cs-section-tag">Section 6 • List of Screenshots</div>
+      <h2>List of Screenshots (5 Unique Views — Duplicates Excluded)</h2>
+      <p>
+        Only five unique captured UI states are included below. Duplicate exports captured during layout iteration are
+        intentionally excluded to keep the consolidated CS508 report concise and authentic.
+      </p>
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>Fig. No.</th>
+              <th>Caption / UI State</th>
+              <th>File Name</th>
+              <th>Viva Explanation Note</th>
+              <th>Page No.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fig. 6.1</strong></td>
+              <td>Home View (Top Nav, Search Bar, Library Sidebar, Trending Songs)</td>
+              <td><code>Screenshot 2026-12-21 204714.jpg</code></td>
+              <td>Demonstrates the 3-pane desktop dark shell, pill search bar, and Library playlist card.</td>
+              <td>[Lock after PDF]</td>
+            </tr>
+            <tr>
+              <td><strong>Fig. 6.2</strong></td>
+              <td>Popular Artists Grid &amp; Albums Section</td>
+              <td><code>Screenshot 2026-12-21 204737.jpg</code></td>
+              <td>Highlights circular artist cards triggering detail routes and tracklist filtering.</td>
+              <td>[Lock after PDF]</td>
+            </tr>
+            <tr>
+              <td><strong>Fig. 6.3</strong></td>
+              <td>Featured Charts (Top Songs Global/India, Top 50) &amp; Right Discovery Panel</td>
+              <td><code>Screenshot 2026-12-21 204957.png</code></td>
+              <td>Shows gradient chart covers alongside the dynamic Right “Now Playing” inspector.</td>
+              <td>[Lock after PDF]</td>
+            </tr>
+            <tr>
+              <td><strong>Fig. 6.4</strong></td>
+              <td>Footer Links, Social Icons &amp; Right Discovery Panel</td>
+              <td><code>Screenshot 2026-12-21 205025.png</code></td>
+              <td>Documents the 4-column clickable academic footer scoped above the player bar.</td>
+              <td>[Lock after PDF]</td>
+            </tr>
+            <tr>
+              <td><strong>Fig. 6.5</strong></td>
+              <td>Scrolled Featured Charts &amp; Library Controls</td>
+              <td><code>Screenshot 2026-12-21 204924.png</code></td>
+              <td>Confirms independent panel scrolling with custom auto-hiding dark scrollbars.</td>
+              <td>[Lock after PDF]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. LIST OF TABLES -->
+    <section id="sec-7" class="cs-panel">
+      <div class="cs-section-tag">Section 7 • List of Tables</div>
+      <h2>List of Tables</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>Table No.</th>
+              <th>Table Title</th>
+              <th>Summary of Contents</th>
+              <th>Page No.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Table 7.1</strong></td><td>System &amp; Stack Specification</td><td>HTML5, CSS3, Vanilla JS, <code>localStorage</code>, Web Audio API, optional Node.js proxy.</td><td>[Lock after PDF]</td></tr>
+            <tr><td><strong>Table 7.2</strong></td><td>SPA Route Matrix (<code>data-route</code>)</td><td>9 routes: <code>home</code>, <code>search</code>, <code>library</code>, <code>detail</code>, <code>premium</code>, <code>support</code>, <code>download</code>, <code>login</code>, <code>signup</code>.</td><td>[Lock after PDF]</td></tr>
+            <tr><td><strong>Table 7.3</strong></td><td>Functional Test Cases</td><td>Live search filtering, playlist persistence, offline audio synth, seek/volume, responsive breakpoints.</td><td>[Lock after PDF]</td></tr>
+            <tr><td><strong>Table 7.4</strong></td><td>Linked Footer Pages Matrix</td><td><code>project-report.html</code>, <code>portfolio.html</code>, <code>college.html</code>, <code>guide.html</code>, shared CSS/JS.</td><td>[Lock after PDF]</td></tr>
+            <tr><td><strong>Table 7.5</strong></td><td>Main Modules Page-Budget Allocation</td><td>Structured module breakdown keeping total report length within 40–60 pages.</td><td>[Lock after PDF]</td></tr>
+            <tr><td><strong>Table 7.6</strong></td><td>Color Palette &amp; Accessibility Contrast</td><td><code>#0f1115</code>, <code>#121212</code>, <code>#181818</code>, <code>#282828</code>, <code>#1ed760</code>, <code>#f5f7fa</code>, <code>#b3b9c4</code>.</td><td>[Lock after PDF]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. MAIN MODULES CODES SUMMARY & STRUCTURE -->
+    <section id="sec-8" class="cs-panel cs-section-break">
+      <div class="cs-section-tag">Section 8 • Main Modules Codes</div>
+      <h2>Main Modules Codes Summary &amp; Packaging Plan</h2>
+      <p>
+        Per the CS508 Minor Project report guideline (<strong>40–60 pages total</strong>), the consolidated source code
+        appendix targets <strong>45–55 pages</strong> cleanly by excluding generated artifacts (<code>node_modules/</code>,
+        lockfiles, and cache folders) and presenting clean, modular, syntax-formatted source listings.
+      </p>
+
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>Sub-Module</th>
+              <th>Source File(s)</th>
+              <th>Purpose Summary</th>
+              <th>Target Pages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>8.1 Module 1</strong></td>
+              <td><code>index.html</code></td>
+              <td>Top navigation bar, search pill, 3-pane workspace, <code>#routeView</code> stage, 4-column academic footer, and bottom audio player markup.</td>
+              <td>~8 pages</td>
+            </tr>
+            <tr>
+              <td><strong>8.2 Module 2</strong></td>
+              <td><code>style.css</code></td>
+              <td>Dark Spotify color system, auto-hiding scrollbars, hover slide-up play badges, range slider styling, modal dialogs, and responsive breakpoints.</td>
+              <td>~10 pages</td>
+            </tr>
+            <tr>
+              <td><strong>8.3 Module 3</strong></td>
+              <td><code>script.js</code></td>
+              <td>9-route SPA router, safe DOM builders, live search filter, <code>localStorage</code> playlists, Web Audio API offline playback, and footer modal handlers.</td>
+              <td>~12 pages</td>
+            </tr>
+            <tr>
+              <td><strong>8.4 Module 4</strong></td>
+              <td><code>server.js</code></td>
+              <td>Optional zero-dependency Node.js Client Credentials proxy for live Spotify Web API search with in-memory token caching and CORS allowlist.</td>
+              <td>~4 pages</td>
+            </tr>
+            <tr>
+              <td><strong>8.5 Module 5</strong></td>
+              <td><code>shared-footer.css</code>, <code>shared-nav.js</code>, <code>project-report.html</code>, <code>portfolio.html</code>, <code>college.html</code>, <code>guide.html</code></td>
+              <td>Reusable dark-theme stylesheet, active-link/print navigation helper, and four linked academic pages completing the multi-page web experience.</td>
+              <td>~6 pages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cs-callout">
+        <strong>Total Estimated Report Length:</strong> Front Matter &amp; Lists (10 pages) + Main Modules Codes
+        (40 pages) + Thanking Note (1 page) = <strong>51 pages</strong> — strictly inside the required
+        <strong>40–60 page</strong> CS508 target with zero artificial padding.
+      </div>
+
+      <div class="cs-callout" style="margin-top:14px;">
+        <strong>Audio Sourcing &amp; CS508 Viva Note (Copyright &amp; SDK Limits):</strong>
+        This academic demo uses royalty-free synthesized <code>.wav</code> clips stored in
+        <code>./assets/audio/</code> and a built-in Web Audio API tone fallback rather than copyrighted full songs.
+        Playback follows a resilient 3-tier pipeline: <strong>(1) Local Project Assets</strong>
+        (<code>./assets/audio/</code>), <strong>(2) Admin Panel Uploads</strong>
+        (<code>URL.createObjectURL</code> for instant playback, optional small-file <code>localStorage</code>
+        persistence with quota handling, and optional sanitized <code>POST /api/upload-mp3</code> in
+        <code>server.js</code>), and <strong>(3) Proxy Preview URLs / Web Audio API Fallback</strong>.
+        Spotify’s Client Credentials Web API only returns optional 30-second <code>preview_url</code> clips;
+        full-track playback requires Spotify Premium and the authenticated Web Playback SDK.
+      </div>
+    </section>
+
+    <!-- 9. THANKING NOTE -->
+    <section id="sec-9" class="cs-panel">
+      <div class="cs-section-tag">Section 9 • Thanking Note</div>
+      <h2>Thanking Note</h2>
+      <p>
+        I sincerely thank <strong>Prof. Preeti Jain (Asst. Professor)</strong>, the Head of Department, faculty
+        members, and external examiners of <strong>SRCEM Banmore (RGPV)</strong> for dedicating their valuable time
+        to review and evaluate this <strong>CS508 (Minor Project — Practical)</strong> submission.
+      </p>
+      <p>
+        Building <strong>Spotify Clone — Web Music Player</strong> alongside its linked documentation suite deepened my
+        practical understanding of semantic HTML5, responsive CSS architecture, modular JavaScript state management,
+        browser storage, offline Web Audio synthesis, and clean academic reporting.
+      </p>
+      <p style="color:#ffffff;font-weight:700;margin-top:16px;">
+        — Pradeep Kumar (Enrollment No.: 0904CS241083)<br />
+        B.Tech Computer Science &amp; Engineering (5th Semester) • Session 2026–2027<br />
+        SRCEM Banmore (RGPV) • Educator at PS Study Ambah
+      </p>
+    </section>
+  </main>
+
+  <footer class="cs-page-footer">
+    <div class="cs-page-footer-inner">
+      <p class="cs-credit">
+        CS508 Minor Project — Pradeep Kumar (0904CS241083) | Guided by Prof. Preeti Jain | SRCEM Banmore (RGPV)
+      </p>
+      <div class="cs-nav-links">
+        <a href="./index.html" class="cs-pill cs-pill-nav" data-back-home>Player</a>
+        <a href="./portfolio.html" class="cs-pill cs-pill-nav">Portfolio</a>
+        <a href="./college.html" class="cs-pill cs-pill-nav">College</a>
+        <a href="./guide.html" class="cs-pill cs-pill-nav">Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./shared-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Portfolio &amp; Resume — Pradeep Kumar | CS508</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared-footer.css" />
+</head>
+<body>
+  <!-- Shared Top Navigation -->
+  <header class="cs-topbar">
+    <div class="cs-topbar-inner">
+      <div class="cs-brand-group">
+        <a href="./index.html" class="cs-pill cs-pill-back" data-back-home>← Back to Spotify Clone</a>
+      </div>
+      <nav class="cs-nav-links" aria-label="CS508 pages">
+        <a href="./project-report.html" class="cs-pill cs-pill-nav" data-page-link="project-report.html">Written File</a>
+        <a href="./portfolio.html" class="cs-pill cs-pill-nav" data-page-link="portfolio.html">Portfolio</a>
+        <a href="./college.html" class="cs-pill cs-pill-nav" data-page-link="college.html">College</a>
+        <a href="./guide.html" class="cs-pill cs-pill-nav" data-page-link="guide.html">Guide</a>
+        <button type="button" class="cs-pill cs-pill-primary" data-print-page>Save / Print Resume</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cs-container">
+    <!-- Hero / Resume Header -->
+    <section class="cs-hero">
+      <div class="cs-hero-split">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <span class="cs-kicker">Developer Portfolio &amp; Resume</span>
+          <h1>Pradeep Kumar</h1>
+          <p class="cs-hero-sub">
+            B.Tech Computer Science &amp; Engineering student (5th Semester, Enrollment No.
+            <strong>0904CS241083</strong>) at <strong>SRCEM Banmore (RGPV)</strong> and Educator at
+            <strong>PS Study Ambah</strong>. Focused on clean frontend interfaces, practical JavaScript
+            applications, database fundamentals, and structured technical documentation.
+          </p>
+          <div class="cs-hero-actions">
+            <a href="https://github.com/" target="_blank" rel="noopener" class="cs-pill cs-pill-primary">
+              GitHub Profile ↗
+            </a>
+            <a href="./project-report.html" class="cs-pill">Open CS508 Written File</a>
+            <button type="button" class="cs-pill" data-print-page>Print / Save PDF</button>
+          </div>
+        </div>
+        <div class="cs-avatar-badge" aria-hidden="true">PK</div>
+      </div>
+    </section>
+
+    <!-- Academic Profile Snapshot -->
+    <section class="cs-panel">
+      <div class="cs-section-tag">Academic Identity</div>
+      <h2>Profile Summary</h2>
+      <div class="cs-grid-4">
+        <div class="cs-card">
+          <span class="cs-card-label">Enrollment No.</span>
+          <span class="cs-card-value">0904CS241083</span>
+          <p>RGPV University Registration</p>
+        </div>
+        <div class="cs-card">
+          <span class="cs-card-label">Program</span>
+          <span class="cs-card-value">B.Tech CSE</span>
+          <p>5th Semester • 2026–2027</p>
+        </div>
+        <div class="cs-card">
+          <span class="cs-card-label">Institution</span>
+          <span class="cs-card-value">SRCEM Banmore</span>
+          <p>Affiliated with RGPV</p>
+        </div>
+        <div class="cs-card">
+          <span class="cs-card-label">Educator Role</span>
+          <span class="cs-card-value">PS Study Ambah</span>
+          <p>Teaching &amp; Student Mentoring</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="cs-panel">
+      <div class="cs-section-tag">Core Competencies</div>
+      <h2>Technical Stack &amp; Tooling</h2>
+      <div class="cs-grid-3">
+        <div class="cs-card">
+          <h3>Frontend Web Development</h3>
+          <p>Building accessible, responsive multi-view interfaces with dark theme systems and print stylesheets.</p>
+          <div class="cs-chip-group">
+            <span class="cs-chip">HTML5</span>
+            <span class="cs-chip">CSS3</span>
+            <span class="cs-chip">Flexbox &amp; Grid</span>
+            <span class="cs-chip">JavaScript (ES6+)</span>
+          </div>
+        </div>
+        <div class="cs-card">
+          <h3>Client Storage &amp; Databases</h3>
+          <p>Persisting user state offline in the browser and modeling structured academic records in SQL.</p>
+          <div class="cs-chip-group">
+            <span class="cs-chip">localStorage</span>
+            <span class="cs-chip">Web Audio API</span>
+            <span class="cs-chip">MySQL</span>
+            <span class="cs-chip">JSON / REST</span>
+          </div>
+        </div>
+        <div class="cs-card">
+          <h3>Workflow &amp; Version Control</h3>
+          <p>Managing modular repositories, documentation packages, and static deployments.</p>
+          <div class="cs-chip-group">
+            <span class="cs-chip">Git &amp; GitHub</span>
+            <span class="cs-chip">GitHub Pages</span>
+            <span class="cs-chip">Node.js Proxy</span>
+            <span class="cs-chip">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured CS508 Project -->
+    <section class="cs-panel">
+      <div class="cs-section-tag">Featured Academic Work</div>
+      <h2>CS508 Minor Project — Spotify Clone (Web Music Player)</h2>
+      <p>
+        Developed under the guidance of <strong>Prof. Preeti Jain (Asst. Professor)</strong> for
+        <strong>CS508 (Minor Project — Practical)</strong> during Academic Session <strong>2026–2027</strong>.
+      </p>
+      <div class="cs-grid-2">
+        <div class="cs-card">
+          <h3>Key Highlights</h3>
+          <ul class="cs-list">
+            <li><strong>3-Pane Dark SPA:</strong> True Spotify palette (<code>#121212</code>, <code>#181818</code>, <code>#1ed760</code>) with responsive collapse below 960px.</li>
+            <li><strong>9 Switchable Views:</strong> Home, Search, Library, Detail, Premium, Support, Download, Log in, and Sign up via <code>data-route</code>.</li>
+            <li><strong>Offline Reliability:</strong> Custom playlists in <code>localStorage</code> and Web Audio API fallback synthesizer.</li>
+            <li><strong>Academic Documentation:</strong> Linked report, portfolio, college, and guide pages with print-ready PDF styles.</li>
+          </ul>
+        </div>
+        <div class="cs-card">
+          <h3>Repositories &amp; Quick Links</h3>
+          <p>Update the GitHub URLs below with your exact public repository slugs before final submission.</p>
+          <div class="cs-hero-actions" style="flex-direction:column;align-items:stretch;">
+            <a href="https://github.com/" target="_blank" rel="noopener" class="cs-pill">
+              Spotify Clone Repository (GitHub) ↗
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener" class="cs-pill">
+              Portfolio &amp; Resume Repository (GitHub) ↗
+            </a>
+            <a href="./index.html" class="cs-pill cs-pill-primary" data-back-home>
+              Launch Spotify Clone Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaching & Leadership Experience -->
+    <section class="cs-panel">
+      <div class="cs-section-tag">Teaching &amp; Community</div>
+      <h2>Educator Experience — PS Study Ambah</h2>
+      <div class="cs-card">
+        <h3>Educator &amp; Academic Mentor • PS Study Ambah</h3>
+        <p>
+          Guide students through structured problem-solving, computer fundamentals, and exam preparation with clear
+          visual explanations, concise study notes, and practical demonstrations. This teaching background directly
+          shaped the clean modularity and readability of my CS508 code and documentation.
+        </p>
+        <div class="cs-chip-group">
+          <span class="cs-chip">Concept Clarity</span>
+          <span class="cs-chip">Structured Notes</span>
+          <span class="cs-chip">Live Walkthroughs</span>
+          <span class="cs-chip">Student Mentoring</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cs-page-footer">
+    <div class="cs-page-footer-inner">
+      <p class="cs-credit">
+        Pradeep Kumar (0904CS241083) • B.Tech CSE (5th Sem) • PS Study Ambah • SRCEM Banmore (RGPV)
+      </p>
+      <div class="cs-nav-links">
+        <a href="./index.html" class="cs-pill cs-pill-nav" data-back-home>Player</a>
+        <a href="./project-report.html" class="cs-pill cs-pill-nav">Written File</a>
+        <a href="./college.html" class="cs-pill cs-pill-nav">College</a>
+        <a href="./guide.html" class="cs-pill cs-pill-nav">Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./shared-nav.js"></script>
+</body>
+</html>
