@@ -1,400 +1,2351 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spotify Clone SPA — CS508 Minor Project</title>
+  <meta name="description" content="Pradeep Kumar (PK.) — CSE Student, Web Developer, Video Editor & AI Creator Portfolio with Gemini Voice & Chat Assistant." />
+  <title>Pradeep Kumar (PK.) — Portfolio & Gemini AI Assistant</title>
+
+  <!-- Google Fonts: Poppins & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================
+       1. CSS VARIABLES & THEME
+    ========================= */
+    :root {
+      --bg: #F7F9FC;
+      --surface: #FFFFFF;
+      --surface-alt: #EFF3F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --accent: #2563EB;
+      --accent-2: #06B6D4;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --success: #10B981;
+      --danger: #EF4444;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.12);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --nav-height: 72px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1020;
+      --surface: #121A31;
+      --surface-alt: #182341;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #3B82F6;
+      --accent-2: #22D3EE;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================
+       2. RESET & BASE STYLES
+    ========================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: 'Poppins', system-ui, sans-serif;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.26);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================
+       3. NAVBAR
+    ========================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--nav-height);
+      background: rgba(247, 249, 252, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] header {
+      background: rgba(11, 16, 32, 0.82);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* =========================
+       4. HERO SECTION
+    ========================= */
+    .hero {
+      padding: 64px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.6vw, 3.55rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero PK Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pk-monogram {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.3);
+    }
+
+    .hero-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-card .role {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mini-chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* =========================
+       5. AI BANNER
+    ========================= */
+    .ai-banner {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(6, 182, 212, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .ai-banner-text h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .ai-banner-text p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 600px;
+    }
+
+    .ai-banner-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================
+       6. ABOUT & SKILLS
+    ========================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .skill-tag {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* =========================
+       7. PROJECTS
+    ========================= */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .project-tech {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* =========================
+       8. TIMELINE & CONTACT
+    ========================= */
+    .timeline {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .contact-row strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       9. GEMINI AI CHAT + VOICE WIDGET
+    ========================= */
+    .ai-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 100;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .ai-fab:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .ai-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 84px;
+      z-index: 110;
+      width: 390px;
+      max-width: calc(100vw - 24px);
+      height: 580px;
+      max-height: calc(100vh - 110px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .ai-panel.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .ai-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    .ai-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .ai-title-wrap h4 {
+      font-size: 0.94rem;
+    }
+
+    .ai-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+    }
+
+    .status-dot.live {
+      background: var(--success);
+    }
+
+    .ai-header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .mini-icon-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Mode Tabs */
+    .ai-toolbar {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .lang-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    /* Settings Drawer */
+    .ai-settings {
+      display: none;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .ai-settings.open {
+      display: block;
+    }
+
+    .ai-settings label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .ai-settings input,
+    .ai-settings select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .settings-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .settings-row button {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--surface);
+    }
+
+    .settings-row .save-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .settings-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Chat View */
+    .ai-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    .ai-view.active {
+      display: flex;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 15px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .speak-mini-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 14px 8px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chat-input-bar {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.87rem;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: var(--accent);
+    }
+
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .circle-btn.send {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .circle-btn.listening {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+      animation: micPulse 1.2s infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+
+    /* Voice View */
+    .voice-view-inner {
+      flex: 1;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .voice-orb-wrap {
+      padding: 18px 0;
+    }
+
+    .voice-orb {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      font-size: 2.3rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .voice-orb:hover {
+      transform: scale(1.04);
+    }
+
+    .voice-orb.listening {
+      background: linear-gradient(135deg, #EF4444, #F97316);
+      animation: orbPulse 1.4s infinite ease-in-out;
+    }
+
+    .voice-orb.thinking {
+      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+      animation: orbSpin 1.8s infinite linear;
+    }
+
+    .voice-orb.speaking {
+      background: linear-gradient(135deg, #10B981, #06B6D4);
+      animation: orbPulse 1.1s infinite ease-in-out;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(37, 99, 235, 0); }
+    }
+
+    @keyframes orbSpin {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(90deg); }
+    }
+
+    .voice-state {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .voice-transcript {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-height: 24px;
+      margin-bottom: 10px;
+    }
+
+    .voice-reply-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text);
+      text-align: left;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .voice-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .voice-controls .btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* =========================
+       10. RESPONSIVE DESIGN
+    ========================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid,
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 40px 0 60px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.25s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .about-grid,
+      .skills-grid,
+      .projects-grid,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-panel {
+        right: 10px;
+        left: 10px;
+        bottom: 76px;
+        width: auto;
+        height: 74vh;
+      }
+
+      .ai-fab {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- TOP BAR -->
-    <header class="top-nav">
-      <div class="nav-left">
-        <a href="#home" class="brand-logo" data-route="home" aria-label="Spotify Home">
-          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
-            <circle cx="12" cy="12" r="11.5" fill="#1ed760"></circle>
-            <path d="M6.6 9.1c3.8-1.1 8-.8 11.1 1 .4.2.5.7.3 1.1-.2.4-.7.5-1.1.3-2.7-1.6-6.5-1.8-9.8-.8-.4.1-.8-.1-.9-.5-.1-.4.1-.9.4-1.1zm.6 3.2c3.2-.9 6.7-.6 9.4.9.3.2.4.6.2 1-.2.3-.6.4-1 .2-2.3-1.3-5.4-1.5-8.2-.7-.3.1-.7-.1-.8-.4-.1-.4.1-.8.4-1zm.6 3c2.6-.7 5.5-.4 7.7.8.3.2.4.5.2.8-.2.3-.5.3-.8.2-1.9-1.1-4.4-1.2-6.6-.7-.3.1-.6-.1-.7-.4-.1-.3.1-.6.2-.7z" fill="#000000"></path>
-          </svg>
-        </a>
 
-        <button type="button" class="icon-circle-btn" data-route="home" aria-label="Home" title="Home">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
-            <path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33z"></path>
-          </svg>
-        </button>
+  <!-- =========================
+       HEADER & NAVIGATION
+  ========================== -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">PK<span>.</span></a>
 
-        <div class="search-pill" role="search">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-          </svg>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="What do you want to play?"
-            aria-label="What do you want to play?"
-            autocomplete="off"
-          />
-          <button type="button" class="search-clear-btn" id="clearSearchBtn" hidden aria-label="Clear search">✕</button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Journey</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">🌙</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-pill">
+            <span class="pulse-dot"></span>
+            Available for Web, Video & AI Projects
+          </div>
+          <h1>
+            Hi, I'm <span class="gradient-text">Pradeep Kumar</span><br />
+            Web Developer & AI Creator
+          </h1>
+          <p class="hero-desc">
+            Computer Science Engineering student at SRCEM Banmore (RGPV), part-time Video Editing Intern at SSJ Developer, and educator. I build clean websites, creative video campaigns, and AI-powered experiences.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <button type="button" class="btn btn-outline" id="heroAskAiBtn">🎙 Ask Gemini AI</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>3rd</strong>
+              <span>Sem Rank (CSE)</span>
+            </div>
+            <div class="stat-item">
+              <strong>7.96</strong>
+              <span>SGPA (RGPV)</span>
+            </div>
+            <div class="stat-item">
+              <strong>6+</strong>
+              <span>Featured Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Profile Card">
+          <div class="pk-monogram">PK.</div>
+          <h3>Pradeep Kumar</h3>
+          <p class="role">@pradeep_kumar_web • Morena, MP</p>
+          <div class="chip-list">
+            <span class="mini-chip">HTML5 / CSS3 / JS</span>
+            <span class="mini-chip">C++ • Java • Python</span>
+            <span class="mini-chip">Video & AI Editing</span>
+            <span class="mini-chip">Gemini Voice Bot</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================
+         AI ASSISTANT CALLOUT
+    ========================== -->
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="ai-banner">
+          <div class="ai-banner-text">
+            <h3>🤖 Interactive Gemini AI Assistant (Chat + Voice)</h3>
+            <p>
+              Mere projects, skills, education ya tuition ke baare mein seedha chat karke ya microphone par bolkar puch sakte ho — Hinglish, Hindi aur English teeno mein AI voice reply dega.
+            </p>
+          </div>
+          <div class="ai-banner-btns">
+            <button type="button" class="btn btn-primary" id="openChatBannerBtn">💬 Open Chat</button>
+            <button type="button" class="btn btn-outline" id="openVoiceBannerBtn">🎙 Start Voice Mode</button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <nav class="nav-right" aria-label="Primary navigation">
-        <button type="button" class="nav-link" data-route="premium">Premium</button>
-        <button type="button" class="nav-link" data-route="support">Support</button>
-        <button type="button" class="nav-link" data-route="download">Download</button>
-        <button type="button" class="nav-link nav-link-admin" data-route="admin">Admin</button>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <button type="button" class="nav-link" id="navSignupBtn" data-route="signup">Sign up</button>
-        <button type="button" class="login-pill-btn" id="navLoginBtn" data-route="login">Log in</button>
-        <span class="user-greeting" id="userGreeting" hidden></span>
-      </nav>
-    </header>
-
-    <!-- 3-PANE WORKSPACE -->
-    <main class="workspace">
-      <!-- LEFT SIDEBAR: Your Library -->
-      <aside class="pane pane-left" aria-label="Your Library">
-        <div class="library-header">
-          <button type="button" class="library-title-btn" data-route="library">Your Library</button>
-          <button type="button" class="library-plus-btn" id="quickCreateBtn" title="Create playlist" aria-label="Create playlist">+</button>
+    <!-- =========================
+         ABOUT SECTION
+    ========================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Me</span>
+          <h2>Code, Creativity & Teaching</h2>
+          <p>Banmore & Ambah (Morena, Madhya Pradesh) se — tech, design aur education ko combine karke practical solutions banata hoon.</p>
         </div>
 
-        <div class="library-scroll auto-scroll">
-          <div class="library-card">
-            <h3>Create your first playlist</h3>
-            <p>Organize your favorite tracks locally</p>
-            <button type="button" class="white-pill-btn" data-route="library">Create playlist</button>
+        <div class="about-grid">
+          <article class="card">
+            <div class="card-icon">🎓</div>
+            <h3>Education</h3>
+            <p>B.Tech in Computer Science & Engineering at Shri Ram College of Engineering & Management (SRCEM), Banmore — affiliated with RGPV. 3rd semester rank 3rd (SGPA 7.96). GATE 2027 aspirant.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💻</div>
+            <h3>Development & Design</h3>
+            <p>Responsive web applications using HTML5, CSS3, Tailwind CSS, JavaScript & MySQL. Brand logos, packaging mockups, YouTube thumbnails & modern UI layouts in Figma and Canva.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎬</div>
+            <h3>Video & Teaching</h3>
+            <p>Part-time Video Editing Intern at SSJ Developer producing AI-driven promotional reels. Teacher at Siddhi Vinayak Public School & home tuition mentor (Classes 1st–10th) via PS Study.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SKILLS SECTION
+    ========================== -->
+    <section id="skills" style="background: var(--surface-alt);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Skills & Tools</span>
+          <h2>What I Work With</h2>
+          <p>Software development, creative media production aur teaching stack.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Web & Programming</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">C / C++</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">MySQL</span>
+            </div>
           </div>
-          <ul class="playlist-list" id="sidebarPlaylists" aria-label="Saved playlists"></ul>
-        </div>
 
-        <div class="library-footer">
-          <div class="legal-links">
-            <a href="#support" data-route="support">Support</a>
-            <a href="#premium" data-route="premium">Plans</a>
-            <a href="#download" data-route="download">Download</a>
+          <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Design & AI Video</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Gemini & Veo 3</span>
+              <span class="skill-tag">CapCut</span>
+              <span class="skill-tag">Kling AI</span>
+              <span class="skill-tag">Runway</span>
+              <span class="skill-tag">Canva</span>
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">Brand Design</span>
+            </div>
           </div>
-          <button type="button" class="lang-pill-btn" id="langBtn">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
-            </svg>
-            <span>English</span>
-          </button>
+
+          <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>Academics & Soft Skills</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">MS Office</span>
+              <span class="skill-tag">Maths & Science Teaching</span>
+              <span class="skill-tag">Scriptwriting (Hindi/Hinglish)</span>
+              <span class="skill-tag">Public Speaking</span>
+              <span class="skill-tag">Team Hackathons</span>
+            </div>
+          </div>
         </div>
-      </aside>
+      </div>
+    </section>
 
-      <!-- CENTER MULTI-VIEW ROUTER STAGE -->
-      <section class="pane pane-center auto-scroll" id="centerPane" aria-live="polite">
-        <div id="routeView"></div>
+    <!-- =========================
+         PROJECTS SECTION
+    ========================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Selected Work</span>
+          <h2>Featured Projects</h2>
+          <p>Web apps, AI experiments, branding aur video campaigns — category ke hisaab se filter karo.</p>
+        </div>
 
-        <!-- ================================================================
-             SPOTIFY-STYLE DARK ACADEMIC FOOTER (CS508 Minor Project)
-             Scoped inside #centerPane so it never overlaps the bottom player.
-             Update external GitHub/social hrefs below with your exact handles.
-             ================================================================ -->
-        <footer class="site-footer" id="siteFooter" aria-label="Project and academic footer">
-          <!-- 1. Top Multi-Column Button Grid (4 desktop / 2 tablet / 1 mobile) -->
-          <div class="footer-grid">
-            <!-- Column 1: Developer & Portfolio -->
-            <div class="footer-col">
-              <h3 class="footer-heading">Developer &amp; Portfolio</h3>
-              <a href="./portfolio.html" class="footer-btn" id="footerPortfolioLink">
-                <span>My Portfolio</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M9 18l6-6-6-6"></path>
-                </svg>
-              </a>
-              <a
-                href="https://github.com/"
-                target="_blank"
-                rel="noopener"
-                class="footer-btn"
-                id="footerGithubLink"
-                title="Replace with your GitHub profile URL"
-              >
-                <span>GitHub Profile</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17L17 7M10 7h7v7"></path>
-                </svg>
-              </a>
-              <a href="./portfolio.html" class="footer-btn">
-                <span>About Developer</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <line x1="12" y1="10" x2="12" y2="16"></line>
-                  <circle cx="12" cy="7.5" r="0.7" fill="currentColor"></circle>
-                </svg>
-              </a>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="web">Web & AI</button>
+          <button class="filter-btn" data-filter="design">Design & Media</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="card project-card" data-category="web">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Web & AI</span>
+              </div>
+              <h3 style="margin-top: 12px;">SwasthSetu</h3>
+              <p>Digital healthcare platform for hospital operations and OPD queue management, built with team for Build with AI: Code for Communities 2.0 hackathon in Gwalior.</p>
             </div>
+            <span class="project-tech">Healthcare • Prototype • Hackathon</span>
+          </article>
 
-            <!-- Column 2: College & Department -->
-            <div class="footer-col">
-              <h3 class="footer-heading">College &amp; Department</h3>
-              <a
-                href="https://srgoc.org"
-                target="_blank"
-                rel="noopener"
-                class="footer-btn"
-                id="footerCollegeLink"
-              >
-                <span>College Website</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17L17 7M10 7h7v7"></path>
-                </svg>
-              </a>
-              <a href="./college.html" class="footer-btn">
-                <span>About College</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <line x1="12" y1="10" x2="12" y2="16"></line>
-                  <circle cx="12" cy="7.5" r="0.7" fill="currentColor"></circle>
-                </svg>
-              </a>
-              <a href="./college.html#department" class="footer-btn">
-                <span>CSE Department</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M9 18l6-6-6-6"></path>
-                </svg>
-              </a>
+          <article class="card project-card" data-category="web">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Web App</span>
+              </div>
+              <h3 style="margin-top: 12px;">PS Study Platform</h3>
+              <p>Responsive single-page web application for hybrid home tuition (Classes 1st–10th in Maths, Science, English & Computer) covering Banmore, Morena.</p>
             </div>
+            <span class="project-tech">HTML5 • Tailwind CSS • JavaScript</span>
+          </article>
 
-            <!-- Column 3: Project Guide & Evaluation -->
-            <div class="footer-col">
-              <h3 class="footer-heading">Project Guide &amp; Evaluation</h3>
-              <a href="./guide.html" class="footer-btn">
-                <span>About Guide</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <line x1="12" y1="10" x2="12" y2="16"></line>
-                  <circle cx="12" cy="7.5" r="0.7" fill="currentColor"></circle>
-                </svg>
-              </a>
-              <a href="./guide.html#milestones" class="footer-btn">
-                <span>Submission Details</span>
-                <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M9 18l6-6-6-6"></path>
-                </svg>
-              </a>
+          <article class="card project-card" data-category="web">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">AI Assistant</span>
+              </div>
+              <h3 style="margin-top: 12px;">MyAI & Portfolio Bot</h3>
+              <p>Bilingual AI chatbot integrating Gemini API with Web Speech API voice recognition and natural voice synthesis for instant hands-free Q&A.</p>
             </div>
+            <span class="project-tech">Gemini API • Web Speech • JS</span>
+          </article>
 
-            <!-- Column 4: Written Project File & Resources (Direct Downloads) -->
-            <div class="footer-col">
-              <h3 class="footer-heading">Written Project File &amp; Resources</h3>
-              <div class="footer-action-stack">
-                <a
-                  href="./project-report.html"
-                  target="_blank"
-                  rel="noopener"
-                  class="footer-btn footer-btn-primary"
-                  data-open-report
-                >
-                  <span>Open Written File</span>
-                  <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <path d="M7 17L17 7M10 7h7v7"></path>
-                  </svg>
-                </a>
-                <button
-                  type="button"
-                  class="footer-btn footer-btn-pill"
-                  id="printReportBtn"
-                >
-                  <span>Download Report PDF</span>
-                  <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                    <rect x="6" y="14" width="12" height="8"></rect>
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  class="footer-btn footer-btn-pill"
-                  id="downloadMdBtn"
-                  data-download-md
-                >
-                  <span>Download Report (.md)</span>
-                  <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M12 3v12m0 0-4-4m4 4 4-4"></path>
-                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
-                  </svg>
-                </button>
-                <a
-                  href="./CS508_Spotify_Clone_0904CS241083.zip"
-                  download="CS508_Spotify_Clone_0904CS241083.zip"
-                  class="footer-btn footer-btn-pill"
-                  data-download-zip
-                >
-                  <span>Download Source (.zip)</span>
-                  <svg class="footer-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"></path>
-                    <path d="M1 3h22v5H1z"></path>
-                    <path d="M10 12h4"></path>
-                  </svg>
-                </a>
+          <article class="card project-card" data-category="web">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Concept</span>
+              </div>
+              <h3 style="margin-top: 12px;">TECHNOVA & AcharyaNest</h3>
+              <p>Clean modern web interfaces designed for tech showcase and academic mentorship platforms with mobile-first layouts and intuitive navigation.</p>
+            </div>
+            <span class="project-tech">UI/UX • Responsive HTML/CSS</span>
+          </article>
+
+          <article class="card project-card" data-category="design">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Video Campaign</span>
+              </div>
+              <h3 style="margin-top: 12px;">SSJ Developer Reels</h3>
+              <p>Multi-part 9:16 promotional video campaigns for SSJ Payroll, SSJ RestoPOS, SSJ Property, SSJ Web Hosting, and Meta Ads courses using AI video workflows.</p>
+            </div>
+            <span class="project-tech">Veo 3 • CapCut • Branding</span>
+          </article>
+
+          <article class="card project-card" data-category="design">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Branding</span>
+              </div>
+              <h3 style="margin-top: 12px;">Bio Drasti Identity</h3>
+              <p>Complete logo design, 3D visual renders, and eco-friendly packaging mockups created for a biodegradable product concept.</p>
+            </div>
+            <span class="project-tech">Logo • 3D Mockups • Canva</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         EXPERIENCE & ACHIEVEMENTS
+    ========================== -->
+    <section id="experience" style="background: var(--surface-alt);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Journey</span>
+          <h2>Experience & Achievements</h2>
+          <p>Internships, hackathons, research paper aur developer communities.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="card timeline-item">
+            <span class="timeline-date">2026</span>
+            <div>
+              <h3>Video Editing Intern — SSJ Developer</h3>
+              <p>Managing multi-part promotional video content and collaborating on software product launch campaigns (SSJ Payroll, RestoPOS, Property & Hosting).</p>
+            </div>
+          </div>
+
+          <div class="card timeline-item">
+            <span class="timeline-date">Nov 2026</span>
+            <div>
+              <h3>DevFest Gwalior 2026 & XD Code Club</h3>
+              <p>Produced promotional video assets for GDG Gwalior and XD Code Club; active participant in GDG Gwalior & Salesforce Admin Group Gwalior workshops.</p>
+            </div>
+          </div>
+
+          <div class="card timeline-item">
+            <span class="timeline-date">Sep 2026</span>
+            <div>
+              <h3>Build with AI Hackathon — Gwalior</h3>
+              <p>Built and submitted the working prototype and code repository for SwasthSetu healthcare operations platform at Code for Communities 2.0.</p>
+            </div>
+          </div>
+
+          <div class="card timeline-item">
+            <span class="timeline-date">Sep 2025</span>
+            <div>
+              <h3>NCETEM-1 Research Paper & ISP Selection</h3>
+              <p>Presented a research paper at the 1st National Conference on Emerging Trends in Engineering & Management (Gwalior) and selected as Internshala Student Partner (ISP).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT SECTION
+    ========================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get in Touch</span>
+          <h2>Let's Build Something Clean</h2>
+          <p>Website design, video editing, collaboration ya tuition inquiry ke liye message bhejo.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Contact Details</h3>
+            <p style="margin-top: 6px;">Direct connect karne ke liye Instagram ya WhatsApp use kar sakte ho.</p>
+
+            <div class="contact-info-list">
+              <div class="contact-row">
+                <div>
+                  <strong>Instagram</strong>
+                  <span>@pradeep_kumar_web</span>
+                </div>
+                <button type="button" class="copy-btn" id="copyHandleBtn">Copy</button>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <strong>Phone / WhatsApp</strong>
+                  <a href="https://wa.me/918461998146" target="_blank" rel="noopener noreferrer">+91 8461998146</a>
+                </div>
+                <a class="copy-btn" href="https://wa.me/918461998146" target="_blank" rel="noopener noreferrer">Chat</a>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <strong>Location</strong>
+                  <span>Banmore / Ambah, Morena (MP)</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 2. Social & Utility Row -->
-          <div class="footer-utility-row">
-            <div class="footer-pills">
-              <button type="button" class="footer-pill" data-modal="legal">Legal</button>
-              <button type="button" class="footer-pill" data-modal="privacy">Privacy</button>
-              <button type="button" class="footer-pill" id="footerSupportBtn">Support</button>
-              <button type="button" class="footer-pill footer-admin-pill" data-route="admin">Admin</button>
-              <button type="button" class="footer-pill footer-lang-pill" id="footerLangBtn">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <line x1="3" y1="12" x2="21" y2="12"></line>
-                  <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
-                </svg>
-                <span>English</span>
-              </button>
+          <form class="card" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input class="form-control" type="text" id="contactName" placeholder="Apna naam likho" required />
             </div>
-
-            <div class="footer-socials" aria-label="Social links">
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-circle-btn"
-                aria-label="Instagram"
-                title="Instagram"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
-                </svg>
-              </a>
-              <a
-                href="https://x.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-circle-btn"
-                aria-label="X (Twitter)"
-                title="X (Twitter)"
-              >
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.55l-5.13-6.71L5.2 22H1.94l7.6-8.686L1.5 2h6.72l4.64 6.136L18.244 2zm-1.14 18h1.805L7.23 3.895H5.293L17.104 20z"></path>
-                </svg>
-              </a>
-              <a
-                href="https://www.facebook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-circle-btn"
-                aria-label="Facebook"
-                title="Facebook"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.8-.1-1.6-.2-2.4-.2-2.4 0-4 1.4-4 4.1V11H7.6v3h2.7v8h3.2z"></path>
-                </svg>
-              </a>
+            <div class="form-group">
+              <label for="contactEmail">Email or Phone</label>
+              <input class="form-control" type="text" id="contactEmail" placeholder="Email ya WhatsApp number" required />
             </div>
-          </div>
-
-          <!-- 3. Bottom Academic Credit Bar -->
-          <div class="footer-credit-bar">
-            <p class="footer-credit-text" id="footerCreditText">
-              CS508 Minor Project Demo — Developed by Pradeep Kumar (0904CS241083) | Guided by Prof. Preeti Jain | SRCEM Banmore (RGPV)
-            </p>
-          </div>
-        </footer>
-      </section>
-
-      <!-- RIGHT NOW PLAYING / DISCOVERY INSPECTOR -->
-      <aside class="pane pane-right auto-scroll" id="rightInspector" aria-label="Now Playing">
-        <div class="discovery-empty" id="inspectorEmpty">
-          <h2>Find something to play</h2>
-          <p>Select any song, artist, chart, or playlist to inspect details and listen offline.</p>
-          <button type="button" class="green-pill-btn" id="inspectorSearchBtn">Search</button>
-        </div>
-        <div class="discovery-active" id="inspectorActive" hidden></div>
-      </aside>
-    </main>
-
-    <!-- BOTTOM PLAYER BAR -->
-    <footer class="player-bar" aria-label="Audio playback controls">
-      <div class="player-left">
-        <div class="player-cover" id="playerCover" aria-hidden="true">♪</div>
-        <div class="player-meta">
-          <div class="player-title" id="playerTitle">No track selected</div>
-          <div class="player-sub-row">
-            <div class="player-artist" id="playerArtist">Choose a song to play</div>
-            <span class="audio-source-badge" id="playerSourceBadge" hidden>Local Asset</span>
-          </div>
+            <div class="form-group">
+              <label for="contactMsg">Message</label>
+              <textarea class="form-control" id="contactMsg" placeholder="Apne project ya sawal ke baare mein likho..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message via WhatsApp</button>
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="player-center">
-        <div class="player-buttons">
-          <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous track">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
-            </svg>
-          </button>
-          <button type="button" class="play-pause-btn" id="playPauseBtn" aria-label="Play">
-            <svg id="playIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z"></path>
-            </svg>
-            <svg id="pauseIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" hidden aria-hidden="true">
-              <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
-            </svg>
-          </button>
-          <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next track">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M16 18h2V6h-2zM6 18l8.5-6L6 6z"></path>
-            </svg>
-          </button>
-        </div>
-        <div class="seek-row">
-          <span class="time-label" id="currentTime">0:00</span>
-          <input type="range" class="sp-range" id="seekBar" min="0" max="100" step="0.1" value="0" aria-label="Seek bar" />
-          <span class="time-label" id="totalTime">0:00</span>
-        </div>
-      </div>
+  <footer>
+    <div class="container">
+      <p>© <span id="currentYear">2026</span> Pradeep Kumar (PK.) • Built with HTML5, CSS3, JS & Gemini AI Assistant</p>
+    </div>
+  </footer>
 
-      <div class="player-right">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <input type="range" class="sp-range" id="volumeBar" min="0" max="1" step="0.01" value="0.7" aria-label="Volume" />
-      </div>
-    </footer>
-  </div>
+  <!-- =========================
+       GEMINI AI ASSISTANT WIDGET
+  ========================== -->
+  <button type="button" class="ai-fab" id="aiFab" aria-label="Open Gemini AI Assistant">
+    <span>✨</span>
+    <span>Ask AI</span>
+  </button>
 
-  <!-- Reusable Modal Popup for About Developer / College / Department / Guide / Submission / Legal / Privacy -->
-  <div class="modal-backdrop" id="infoModalBackdrop" hidden>
-    <div class="info-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
-      <div class="info-modal-head">
+  <aside class="ai-panel" id="aiPanel" aria-label="Gemini AI Assistant Panel">
+    <!-- Header -->
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <div class="ai-avatar">AI</div>
         <div>
-          <p class="info-modal-kicker" id="infoModalKicker"></p>
-          <h2 class="info-modal-title" id="infoModalTitle"></h2>
+          <h4>Pradeep AI Assistant</h4>
+          <div class="ai-status">
+            <span class="status-dot" id="apiStatusDot"></span>
+            <span id="apiStatusText">Demo Mode (Add API Key)</span>
+          </div>
         </div>
-        <button type="button" class="info-modal-close" id="infoModalClose" aria-label="Close dialog">✕</button>
       </div>
-      <p class="info-modal-desc" id="infoModalDesc"></p>
-      <dl class="info-modal-list" id="infoModalList"></dl>
-      <div class="info-modal-actions">
-        <a href="./project-report.html" target="_blank" rel="noopener" class="green-pill-btn info-modal-cta" id="infoModalReportLink" hidden>Open Written File</a>
-        <button type="button" class="white-pill-btn info-modal-done" id="infoModalDone">Done</button>
+      <div class="ai-header-actions">
+        <button type="button" class="mini-icon-btn active" id="ttsToggleBtn" title="Toggle Voice Reply" aria-label="Toggle Voice Reply">🔊</button>
+        <button type="button" class="mini-icon-btn" id="settingsToggleBtn" title="Gemini API Settings" aria-label="API Settings">⚙️</button>
+        <button type="button" class="mini-icon-btn" id="closeAiBtn" title="Close" aria-label="Close Assistant">✕</button>
       </div>
     </div>
-  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="script.js"></script>
+    <!-- Mode Switch & Language -->
+    <div class="ai-toolbar">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tabChat">💬 Chat</button>
+        <button type="button" class="mode-tab" id="tabVoice">🎙 Voice</button>
+      </div>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="hinglish">Hinglish</option>
+        <option value="hi">हिंदी (Hindi)</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <!-- API Key Settings Drawer -->
+    <div class="ai-settings" id="aiSettings">
+      <label for="apiKeyInput">Gemini API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza... paste your Gemini API key" autocomplete="off" />
+
+      <label for="modelSelect">Gemini Model</label>
+      <input type="text" id="modelSelect" value="gemini-2.5-flash" list="geminiModels" />
+      <datalist id="geminiModels">
+        <option value="gemini-2.5-flash"></option>
+        <option value="gemini-2.0-flash"></option>
+        <option value="gemini-1.5-flash"></option>
+      </datalist>
+
+      <div class="settings-row">
+        <button type="button" class="save-btn" id="saveSettingsBtn">Save Key</button>
+        <button type="button" id="clearChatBtn">Clear Chat</button>
+      </div>
+      <p class="settings-note">
+        Key sirf tumhare browser ke <code>localStorage</code> mein save hoti hai. Public site par deploy karte waqt API key ko backend proxy ke peeche rakho.
+      </p>
+    </div>
+
+    <!-- CHAT VIEW -->
+    <div class="ai-view active" id="chatView">
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+      <div class="quick-chips">
+        <button type="button" class="chip-btn" data-prompt="Pradeep ke baare mein batao">About Pradeep</button>
+        <button type="button" class="chip-btn" data-prompt="Pradeep ki skills kya hain?">Skills</button>
+        <button type="button" class="chip-btn" data-prompt="Projects ke baare mein batao">Projects</button>
+        <button type="button" class="chip-btn" data-prompt="Education aur achievements batao">Education</button>
+        <button type="button" class="chip-btn" data-prompt="Contact kaise karein?">Contact</button>
+        <button type="button" class="chip-btn" data-prompt="PS Study tuition details batao">PS Study</button>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type karo ya mic dabao..." autocomplete="off" />
+        <button type="button" class="circle-btn" id="micBtn" title="Speak" aria-label="Voice Input">🎤</button>
+        <button type="submit" class="circle-btn send" id="sendBtn" title="Send" aria-label="Send Message">➤</button>
+      </form>
+    </div>
+
+    <!-- VOICE VIEW -->
+    <div class="ai-view" id="voiceView">
+      <div class="voice-view-inner">
+        <div>
+          <p class="voice-state" id="voiceStatus">Tap mic & speak</p>
+          <p class="voice-transcript" id="voiceTranscript">Hinglish, Hindi ya English mein kuch bhi pucho.</p>
+        </div>
+
+        <div class="voice-orb-wrap">
+          <button type="button" class="voice-orb" id="voiceOrb" aria-label="Start or Stop Listening">🎙</button>
+        </div>
+
+        <div style="width: 100%;">
+          <div class="voice-reply-box" id="voiceReplyBox">
+            AI ka reply yahan dikhega aur speaker se bolkar sunaya jayega.
+          </div>
+          <div class="voice-controls">
+            <button type="button" class="btn btn-primary" id="voiceActionBtn">Start Listening</button>
+            <button type="button" class="btn btn-outline" id="stopVoiceBtn">Stop Audio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================
+       VANILLA JAVASCRIPT (ES6+)
+  ========================== -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------
+         1. PORTFOLIO KNOWLEDGE BASE
+      ----------------------------- */
+      const PORTFOLIO_CONTEXT = `
+You are Pradeep AI Assistant, the friendly bilingual portfolio chatbot for Pradeep Kumar (brand: Pradeep Kumar Web, handle: @pradeep_kumar_web).
+Reply concisely in 2-4 sentences so replies sound natural when spoken aloud by text-to-speech.
+Avoid heavy markdown symbols, asterisks, or huge bullet lists.
+
+Key Facts about Pradeep Kumar:
+- Name: Pradeep Kumar (PK.), based in Banmore & Ambah, Morena district, Madhya Pradesh, India.
+- Education: B.Tech Computer Science & Engineering at Shri Ram College of Engineering & Management (SRCEM), Banmore, affiliated with RGPV. 3rd semester rank 3rd, SGPA 7.96. Preparing for GATE 2027.
+- Current Work: Part-time Video Editing Intern at SSJ Developer (creates AI promotional reels for SSJ Payroll, SSJ RestoPOS, SSJ Property, SSJ Web Hosting, Meta Ads course). Teacher at Siddhi Vinayak Public School (Banmore). Runs PS Study home tuition for Classes 1st to 10th (Maths, Science, English, Computer).
+- Skills: HTML5, CSS3, Tailwind CSS, JavaScript, C, C++, Java, Python, MySQL, MS Office, CapCut, Veo 3, Kling AI, Runway, Canva, Figma, brand logo & poster design.
+- Featured Projects:
+  1) SwasthSetu — digital healthcare & OPD queue management prototype (Build with AI: Code for Communities 2.0 hackathon, Gwalior).
+  2) PS Study — responsive hybrid home tuition web platform.
+  3) MyAI & Portfolio Bot — Gemini AI chat + voice assistant.
+  4) TECHNOVA & AcharyaNest — web UI concepts.
+  5) Bio Drasti — brand identity, logo, 3D renders & packaging mockups.
+  6) SSJ Developer multi-part promotional video campaigns.
+- Achievements: NCETEM-1 research paper presenter (Gwalior, Sep 2025), Internshala Student Partner (ISP) selected, GDG Gwalior DevFest 2026 promo creator, XD Code Club contributor.
+- Contact: Instagram @pradeep_kumar_web, WhatsApp / Phone +91 8461998146.
+`;
+
+      /* -----------------------------
+         2. STORAGE & STATE
+      ----------------------------- */
+      const STORAGE_KEYS = {
+        theme: "pk_theme",
+        apiKey: "pk_gemini_api_key",
+        model: "pk_gemini_model"
+      };
+
+      const state = {
+        apiKey: localStorage.getItem(STORAGE_KEYS.apiKey) || "",
+        model: localStorage.getItem(STORAGE_KEYS.model) || "gemini-2.5-flash",
+        ttsEnabled: true,
+        isListening: false,
+        isBusy: false,
+        activeMode: "chat",
+        conversationHistory: [], // Sent to Gemini API (must start with role: 'user')
+        voices: []
+      };
+
+      /* -----------------------------
+         3. DOM ELEMENTS
+      ----------------------------- */
+      const $ = (id) => document.getElementById(id);
+
+      const themeToggle = $("themeToggle");
+      const menuToggle = $("menuToggle");
+      const navLinks = $("navLinks");
+      const copyHandleBtn = $("copyHandleBtn");
+      const contactForm = $("contactForm");
+      const formStatus = $("formStatus");
+
+      const aiFab = $("aiFab");
+      const aiPanel = $("aiPanel");
+      const closeAiBtn = $("closeAiBtn");
+      const ttsToggleBtn = $("ttsToggleBtn");
+      const settingsToggleBtn = $("settingsToggleBtn");
+      const aiSettings = $("aiSettings");
+      const apiKeyInput = $("apiKeyInput");
+      const modelSelect = $("modelSelect");
+      const saveSettingsBtn = $("saveSettingsBtn");
+      const clearChatBtn = $("clearChatBtn");
+      const apiStatusDot = $("apiStatusDot");
+      const apiStatusText = $("apiStatusText");
+
+      const tabChat = $("tabChat");
+      const tabVoice = $("tabVoice");
+      const chatView = $("chatView");
+      const voiceView = $("voiceView");
+      const langSelect = $("langSelect");
+
+      const chatMessages = $("chatMessages");
+      const chatForm = $("chatForm");
+      const chatInput = $("chatInput");
+      const micBtn = $("micBtn");
+
+      const voiceOrb = $("voiceOrb");
+      const voiceStatus = $("voiceStatus");
+      const voiceTranscript = $("voiceTranscript");
+      const voiceReplyBox = $("voiceReplyBox");
+      const voiceActionBtn = $("voiceActionBtn");
+      const stopVoiceBtn = $("stopVoiceBtn");
+
+      /* -----------------------------
+         4. THEME, NAV & PORTFOLIO UI
+      ----------------------------- */
+      $("currentYear").textContent = new Date().getFullYear();
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem(STORAGE_KEYS.theme, theme);
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "light";
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+
+      // Project Filter
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          document.querySelectorAll(".project-card").forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      // Copy Instagram Handle
+      copyHandleBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("@pradeep_kumar_web");
+          copyHandleBtn.textContent = "Copied!";
+          setTimeout(() => (copyHandleBtn.textContent = "Copy"), 1800);
+        } catch {
+          copyHandleBtn.textContent = "@pradeep_kumar_web";
+        }
+      });
+
+      // Contact Form -> Opens WhatsApp with pre-filled text
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("contactName").value.trim();
+        const contact = $("contactEmail").value.trim();
+        const message = $("contactMsg").value.trim();
+
+        if (!name || !contact || !message) {
+          formStatus.style.color = "var(--danger)";
+          formStatus.textContent = "Please teeno fields bhar do.";
+          return;
+        }
+
+        const text = `Hi Pradeep, main ${name} (${contact}) hoon.\n\nMessage: ${message}`;
+        const url = `https://wa.me/918461998146?text=${encodeURIComponent(text)}`;
+        formStatus.style.color = "var(--success)";
+        formStatus.textContent = "WhatsApp open ho raha hai...";
+        window.open(url, "_blank", "noopener,noreferrer");
+        contactForm.reset();
+      });
+
+      /* -----------------------------
+         5. AI PANEL & SETTINGS
+      ----------------------------- */
+      function updateApiStatus() {
+        if (state.apiKey) {
+          apiStatusDot.classList.add("live");
+          apiStatusText.textContent = `Gemini Live (${state.model})`;
+        } else {
+          apiStatusDot.classList.remove("live");
+          apiStatusText.textContent = "Demo Mode (Add API Key)";
+        }
+      }
+
+      apiKeyInput.value = state.apiKey;
+      modelSelect.value = state.model;
+      updateApiStatus();
+
+      function openPanel(mode = "chat") {
+        aiPanel.classList.add("open");
+        switchMode(mode);
+      }
+
+      function switchMode(mode) {
+        state.activeMode = mode;
+        const isChat = mode === "chat";
+        tabChat.classList.toggle("active", isChat);
+        tabVoice.classList.toggle("active", !isChat);
+        chatView.classList.toggle("active", isChat);
+        voiceView.classList.toggle("active", !isChat);
+      }
+
+      aiFab.addEventListener("click", () => {
+        aiPanel.classList.toggle("open");
+      });
+      closeAiBtn.addEventListener("click", () => {
+        stopSpeaking();
+        stopListening();
+        aiPanel.classList.remove("open");
+      });
+
+      $("heroAskAiBtn").addEventListener("click", () => openPanel("voice"));
+      $("openChatBannerBtn").addEventListener("click", () => openPanel("chat"));
+      $("openVoiceBannerBtn").addEventListener("click", () => openPanel("voice"));
+
+      tabChat.addEventListener("click", () => switchMode("chat"));
+      tabVoice.addEventListener("click", () => switchMode("voice"));
+
+      settingsToggleBtn.addEventListener("click", () => {
+        aiSettings.classList.toggle("open");
+      });
+
+      saveSettingsBtn.addEventListener("click", () => {
+        state.apiKey = apiKeyInput.value.trim();
+        state.model = modelSelect.value.trim() || "gemini-2.5-flash";
+        localStorage.setItem(STORAGE_KEYS.apiKey, state.apiKey);
+        localStorage.setItem(STORAGE_KEYS.model, state.model);
+        updateApiStatus();
+        aiSettings.classList.remove("open");
+        addMessage("bot", state.apiKey
+          ? `Gemini API save ho gayi! Ab main live ${state.model} se jawab dunga.`
+          : "API key hata di gayi. Ab Demo Mode active hai.");
+      });
+
+      clearChatBtn.addEventListener("click", () => {
+        stopSpeaking();
+        state.conversationHistory = [];
+        chatMessages.innerHTML = "";
+        showWelcomeMessage();
+        voiceReplyBox.textContent = "Chat clear ho gayi. Naya sawal pucho!";
+      });
+
+      ttsToggleBtn.addEventListener("click", () => {
+        state.ttsEnabled = !state.ttsEnabled;
+        ttsToggleBtn.classList.toggle("active", state.ttsEnabled);
+        ttsToggleBtn.textContent = state.ttsEnabled ? "🔊" : "🔇";
+        if (!state.ttsEnabled) stopSpeaking();
+      });
+
+      /* -----------------------------
+         6. TEXT-TO-SPEECH (VOICE REPLY)
+      ----------------------------- */
+      function loadVoices() {
+        if ("speechSynthesis" in window) {
+          state.voices = window.speechSynthesis.getVoices();
+        }
+      }
+      loadVoices();
+      if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function cleanTextForSpeech(text) {
+        return text
+          .replace(/```[\s\S]*?```/g, "code block")
+          .replace(/[*_#`~>]/g, "")
+          .replace(/https?:\/\/\S+/g, "link")
+          .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function pickVoice(langCode) {
+        if (!state.voices.length) loadVoices();
+        const prefer = langCode === "hi"
+          ? ["hi-IN", "hi"]
+          : langCode === "en"
+          ? ["en-IN", "en-US", "en-GB", "en"]
+          : ["hi-IN", "en-IN", "en"];
+
+        for (const tag of prefer) {
+          const found = state.voices.find((v) =>
+            v.lang.toLowerCase().startsWith(tag.toLowerCase())
+          );
+          if (found) return found;
+        }
+        return state.voices[0] || null;
+      }
+
+      function setOrbState(mode, label) {
+        voiceOrb.classList.remove("listening", "thinking", "speaking");
+        if (mode) voiceOrb.classList.add(mode);
+        voiceStatus.textContent = label;
+        voiceActionBtn.textContent = mode === "listening" ? "Stop Listening" : "Start Listening";
+      }
+
+      function stopSpeaking() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (!state.isListening && !state.isBusy) {
+          setOrbState("", "Tap mic & speak");
+        }
+      }
+
+      function speakText(rawText) {
+        if (!state.ttsEnabled || !("speechSynthesis" in window)) return;
+        const clean = cleanTextForSpeech(rawText);
+        if (!clean) return;
+
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        const lang = langSelect.value;
+        utter.lang = lang === "hi" ? "hi-IN" : "en-IN";
+        utter.rate = 1;
+        utter.pitch = 1;
+
+        const chosenVoice = pickVoice(lang);
+        if (chosenVoice) utter.voice = chosenVoice;
+
+        utter.onstart = () => setOrbState("speaking", "Speaking...");
+        utter.onend = () => {
+          if (!state.isListening) setOrbState("", "Tap mic & speak");
+        };
+        utter.onerror = () => {
+          if (!state.isListening) setOrbState("", "Tap mic & speak");
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      stopVoiceBtn.addEventListener("click", stopSpeaking);
+
+      /* -----------------------------
+         7. SPEECH-TO-TEXT (MIC INPUT)
+      ----------------------------- */
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          stopSpeaking();
+          state.isListening = true;
+          micBtn.classList.add("listening");
+          setOrbState("listening", "Listening... bolo");
+        };
+
+        recognition.onresult = (event) => {
+          let interim = "";
+          let finalText = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalText += transcript;
+            } else {
+              interim += transcript;
+            }
+          }
+
+          if (interim) {
+            chatInput.value = interim;
+            voiceTranscript.textContent = `"${interim}"`;
+          }
+
+          if (finalText.trim()) {
+            chatInput.value = finalText.trim();
+            voiceTranscript.textContent = `"${finalText.trim()}"`;
+            stopListening();
+            handleUserPrompt(finalText.trim(), true);
+          }
+        };
+
+        recognition.onerror = (event) => {
+          stopListening();
+          const msg = event.error === "not-allowed"
+            ? "Mic permission denied. Browser settings mein microphone allow karo."
+            : event.error === "no-speech"
+            ? "Koi awaaz nahi sunai di. Phir se try karo."
+            : `Voice error: ${event.error}`;
+          voiceTranscript.textContent = msg;
+          setOrbState("", "Tap mic & speak");
+        };
+
+        recognition.onend = () => {
+          stopListening();
+        };
+      }
+
+      function stopListening() {
+        state.isListening = false;
+        micBtn.classList.remove("listening");
+        if (recognition) {
+          try { recognition.abort(); } catch {}
+        }
+        if (!state.isBusy && voiceOrb.classList.contains("listening")) {
+          setOrbState("", "Tap mic & speak");
+        }
+      }
+
+      function toggleListening() {
+        if (!recognition) {
+          const msg = "Is browser mein Voice Recognition supported nahi hai. Chrome ya Edge try karo.";
+          voiceTranscript.textContent = msg;
+          addMessage("bot", msg);
+          return;
+        }
+        if (state.isListening) {
+          stopListening();
+        } else {
+          recognition.lang = langSelect.value === "en" ? "en-IN" : "hi-IN";
+          try {
+            recognition.start();
+          } catch {
+            stopListening();
+          }
+        }
+      }
+
+      micBtn.addEventListener("click", toggleListening);
+      voiceOrb.addEventListener("click", toggleListening);
+      voiceActionBtn.addEventListener("click", toggleListening);
+
+      /* -----------------------------
+         8. CHAT RENDERING
+      ----------------------------- */
+      function addMessage(sender, text, allowSpeak = false) {
+        const bubble = document.createElement("div");
+        bubble.className = `msg ${sender}`;
+        bubble.textContent = text;
+
+        if (sender === "bot" && allowSpeak) {
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "speak-mini-btn";
+          btn.textContent = "🔊 Listen";
+          btn.addEventListener("click", () => speakText(text));
+          meta.appendChild(btn);
+          bubble.appendChild(meta);
+        }
+
+        chatMessages.appendChild(bubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return bubble;
+      }
+
+      function showWelcomeMessage() {
+        addMessage(
+          "bot",
+          "Namaste! Main Pradeep AI Assistant hoon. Pradeep ke projects, skills, education ya contact ke baare mein likh kar ya mic dabakar bolkar puch sakte ho.",
+          true
+        );
+      }
+      showWelcomeMessage();
+
+      /* -----------------------------
+         9. GEMINI API + DEMO FALLBACK
+      ----------------------------- */
+      function getLanguageInstruction() {
+        const lang = langSelect.value;
+        if (lang === "hi") return "Always respond in natural Hindi (Devanagari script).";
+        if (lang === "en") return "Always respond in clear, friendly English.";
+        return "Always respond in natural Hinglish (Roman script mixing Hindi and English).";
+      }
+
+      function getDemoReply(query) {
+        const q = query.toLowerCase();
+        const lang = langSelect.value;
+
+        if (q.includes("skill") || q.includes("tech") || q.includes("language")) {
+          return lang === "en"
+            ? "Pradeep works with HTML5, CSS3, Tailwind CSS, JavaScript, C, C++, Java, Python, and MySQL. On the creative side, he uses CapCut, Veo 3, Kling AI, Runway, Canva, and Figma."
+            : lang === "hi"
+            ? "प्रदीप HTML5, CSS3, JavaScript, Tailwind CSS, C, C++, Java, Python और MySQL पर काम करते हैं। वीडियो और डिज़ाइन में CapCut, Veo 3, Canva और Figma में माहिर हैं।"
+            : "Pradeep HTML5, CSS3, JavaScript, Tailwind CSS, C, C++, Java, Python aur MySQL par kaam karte hain. Video aur design ke liye Veo 3, CapCut, Kling AI, Canva aur Figma use karte hain.";
+        }
+
+        if (q.includes("project") || q.includes("swasth") || q.includes("bio drasti") || q.includes("myai")) {
+          return lang === "en"
+            ? "Key projects include SwasthSetu (hospital OPD queue prototype), PS Study home tuition web app, MyAI Gemini voice bot, Bio Drasti branding, and promotional video campaigns for SSJ Developer."
+            : lang === "hi"
+            ? "प्रमुख प्रोजेक्ट्स में SwasthSetu (हेल्थकेयर हैकथॉन प्रोटोटाइप), PS Study ट्यूशन वेब ऐप, MyAI चैटबॉट, Bio Drasti ब्रांडिंग और SSJ Developer के प्रमोशनल वीडियो शामिल हैं।"
+            : "Pradeep ke main projects hain SwasthSetu (healthcare hackathon prototype), PS Study tuition web app, MyAI Gemini chatbot, Bio Drasti branding aur SSJ Developer ke video campaigns.";
+        }
+
+        if (q.includes("education") || q.includes("college") || q.includes("study") || q.includes("rank") || q.includes("sgpa") || q.includes("gate")) {
+          return lang === "en"
+            ? "Pradeep is pursuing B.Tech in CSE at SRCEM Banmore (RGPV), with 3rd rank and 7.96 SGPA in the 3rd semester. He is also preparing for GATE 2027."
+            : lang === "hi"
+            ? "प्रदीप SRCEM बनमोर (RGPV) से CSE में B.Tech कर रहे हैं। तीसरे सेमेस्टर में उनकी 3rd रैंक और 7.96 SGPA रही, और वे GATE 2027 की तैयारी कर रहे हैं।"
+            : "Pradeep SRCEM Banmore (RGPV) se CSE mein B.Tech kar rahe hain. 3rd semester mein 3rd rank aur 7.96 SGPA aayi thi, aur ab woh GATE 2027 ki tayari kar rahe hain.";
+        }
+
+        if (q.includes("tuition") || q.includes("ps study") || q.includes("school") || q.includes("teach")) {
+          return lang === "en"
+            ? "Pradeep teaches at Siddhi Vinayak Public School in Banmore and runs PS Study home tuition for Classes 1st to 10th (Maths, Science, English, and Computer)."
+            : lang === "hi"
+            ? "प्रदीप सिद्धि विनायक पब्लिक स्कूल, बनमोर में पढ़ाते हैं और PS Study के तहत कक्षा 1 से 10 तक (गणित, विज्ञान, अंग्रेज़ी, कंप्यूटर) होम ट्यूशन देते हैं।"
+            : "Pradeep Siddhi Vinayak Public School, Banmore mein padhate hain aur PS Study ke through Class 1st se 10th tak Maths, Science, English aur Computer ki home tuition dete hain.";
+        }
+
+        if (q.includes("contact") || q.includes("phone") || q.includes("number") || q.includes("insta") || q.includes("whatsapp")) {
+          return lang === "en"
+            ? "You can reach Pradeep on Instagram at @pradeep_kumar_web or WhatsApp/Call at +91 8461998146."
+            : lang === "hi"
+            ? "आप प्रदीप से Instagram पर @pradeep_kumar_web या WhatsApp/कॉल के ज़रिए +91 8461998146 पर संपर्क कर सकते हैं।"
+            : "Aap Pradeep se Instagram par @pradeep_kumar_web ya WhatsApp/Call par +91 8461998146 ke through connect kar sakte ho.";
+        }
+
+        return lang === "en"
+          ? "Pradeep Kumar is a CSE student, web developer, and video editing intern at SSJ Developer from Morena, MP. Try asking about his skills, projects, education, PS Study, or add your Gemini API key in Settings for full AI answers!"
+          : lang === "hi"
+          ? "प्रदीप कुमार मुरैना (MP) से CSE छात्र, वेब डेवलपर और SSJ Developer में वीडियो एडिटिंग इंटर्न हैं। आप उनकी skills, projects, education या contact के बारे में पूछ सकते हैं, या पूरा लाइव AI चलाने के लिए Settings में Gemini API key जोड़ें।"
+          : "Pradeep Kumar Morena, MP se CSE student, web developer aur SSJ Developer mein Video Editing Intern hain. Aap skills, projects, education, PS Study ya contact puch sakte ho — ya full live Gemini replies ke liye Settings icon se apni API key add kar do!";
+      }
+
+      async function askGeminiAPI(userText) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+
+        state.conversationHistory.push({
+          role: "user",
+          parts: [{ text: userText }]
+        });
+
+        const payload = {
+          system_instruction: {
+            parts: [{ text: `${PORTFOLIO_CONTEXT}\n${getLanguageInstruction()}` }]
+          },
+          contents: state.conversationHistory.slice(-10),
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 320
+          }
+        };
+
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          state.conversationHistory.pop();
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData?.error?.message || `HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const reply = parts.map((p) => p.text || "").join("").trim();
+
+        if (!reply) {
+          state.conversationHistory.pop();
+          throw new Error("Empty response from Gemini.");
+        }
+
+        state.conversationHistory.push({
+          role: "model",
+          parts: [{ text: reply }]
+        });
+
+        return reply;
+      }
+
+      async function handleUserPrompt(text, shouldSpeak = true) {
+        if (!text || state.isBusy) return;
+        state.isBusy = true;
+
+        addMessage("user", text);
+        chatInput.value = "";
+        setOrbState("thinking", "Thinking...");
+        const thinkingBubble = addMessage("bot", "Soch raha hoon...");
+
+        try {
+          let reply = "";
+          if (state.apiKey) {
+            reply = await askGeminiAPI(text);
+          } else {
+            await new Promise((r) => setTimeout(r, 380));
+            reply = getDemoReply(text);
+          }
+
+          thinkingBubble.remove();
+          addMessage("bot", reply, true);
+          voiceReplyBox.textContent = reply;
+          if (shouldSpeak && state.ttsEnabled) {
+            speakText(reply);
+          } else {
+            setOrbState("", "Tap mic & speak");
+          }
+        } catch (err) {
+          thinkingBubble.remove();
+          const fallback = getDemoReply(text);
+          const errorMsg = `Gemini API error (${err.message}). Demo reply:\n${fallback}`;
+          addMessage("bot", errorMsg, true);
+          voiceReplyBox.textContent = errorMsg;
+          setOrbState("", "Tap mic & speak");
+        } finally {
+          state.isBusy = false;
+        }
+      }
+
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (text) handleUserPrompt(text, state.ttsEnabled);
+      });
+
+      document.querySelectorAll(".chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          handleUserPrompt(chip.dataset.prompt, state.ttsEnabled);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
